@@ -1,4 +1,6 @@
 // state.js: the game's memory. One object that every module reads and changes.
+import { TIME_LIMIT } from './config.js';
+
 export const state = {
   score: 0,        // pesos
   done: 0,         // chores finished (makes the game harder)
@@ -10,5 +12,9 @@ export const state = {
   paused: true,    // true while a dialog, shop or the start screen is open
   stun: 0,         // seconds left of being slowed after a bite or a bully
   won: false,
+  timeLeft: TIME_LIMIT, // seconds left on the clock
+  elapsed: 0,      // seconds used so far (for the star rating)
+  running: false,  // true after the player presses Simulan
+  over: false,     // true once the end screen is shown
   bag: '',         // text shown under the score
 };
