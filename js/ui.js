@@ -1,6 +1,7 @@
 // ui.js: everything that touches the HTML panels (HUD, toast, dialog, shop).
 // It only displays things; the rules of the game live in tasks.js.
-import { $ } from './utils.js';
+import { $, formatTime } from './utils.js';
+import { GOAL } from './config.js';
 import { state } from './state.js';
 
 let toastTimer;
@@ -51,3 +52,22 @@ export function showShop(building, onPay) {
 export const setShopMessage = text => $('shm').textContent = text;
 export function closeShop() { $('shop').hidden = true; state.paused = false; }
 $('out').onclick = closeShop;
+
+// ---------- timer + end screen ----------
+export function setTimerText(text, low) {
+  const el = $('timer');
+  el.textContent = '⏱ ' + text;
+  el.classList.toggle('low', low);       // turns red when time is almost out
+}
+
+export function showEndScreen(won, { score, elapsed, stars }) {
+  state.paused = true;
+  $('dlg').hidden = true; $('shop').hidden = true;   // close anything open underneath
+  $('endTitle').textContent = won ? '🎉 Nakaipon ka na!' : '⏰ Naubusan ng oras!';
+  $('stars').textContent = won ? '⭐'.repeat(stars) : '';
+  $('endText').textContent = won
+    ? `Naabot mo ang ₱${score} sa loob ng ${formatTime(elapsed)}. Kapag mas mabilis, mas maraming bituin!`
+    : `₱${score} pa lang ang naipon mo sa layuning ₱${GOAL}. Subukan ulit!`;
+  $('end').hidden = false;
+}
+$('again').onclick = () => location.reload();   // simplest restart: reload the page

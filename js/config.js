@@ -2,6 +2,8 @@
 export const GOAL = 300;          // pesos needed to "win"
 export const MAX_REPEATS = 2;     // how many times a giver will repeat the instruction
 export const PLAYER_SPEED = 6;
+export const TIME_LIMIT = 300;        // seconds the player has to reach GOAL (5 minutes)
+export const STAR_TIMES = [150, 240];  // finish under these seconds for 3 stars / 2 stars (else 1)
 
 export const STORES = [
   { name: "Tindahan ni Aling Dely", color: 0xe9c46a, stock: ["Asin", "Suka", "Toyo", "Sabon", "Kandila", "Posporo"] },

@@ -30,3 +30,10 @@ button.alt{background:var(--line);color:var(--ink)}
 #start p{margin:8px 0;line-height:1.45}
 /* Hide the on-screen joystick on devices with a mouse */
 @media (hover:hover) and (pointer:fine){#stick{display:none}}
+#timer{font-size:22px;font-weight:800;color:#fff;background:#264653;border-radius:12px;padding:2px 14px;width:fit-content;font-variant-numeric:tabular-nums}
+#timer.low{background:#d62828}
+#end{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(20,30,40,.75);padding:16px}
+#end .card{max-width:420px;text-align:center}
+#end h1{margin:0 0 6px;color:var(--acc)}
+#end p{margin:8px 0;line-height:1.45}
+#stars{font-size:34px}

@@ -6,6 +6,7 @@ import { stores, houses, setBarricades, clearBarricades } from './world.js';
 import { spawnEnemy, clearEnemies } from './entities.js';
 import { state } from './state.js';
 import { showDialog, showShop, closeShop, setShopMessage, toast, updateHud } from './ui.js';
+import { endGame } from './timer.js';
 import { GOAL, MAX_REPEATS, REPEAT_LINES, PACKAGES } from './config.js';
 import { pick, rand } from './utils.js';
 
@@ -69,9 +70,11 @@ function finishTask(building) {
   const reward = Math.max(8, 25 + 10 * state.task.steps.length - 3 * state.mistakes - 2 * state.repeats) + Math.floor(rand(0, 6));
   state.score += reward; state.done++; state.task = null; state.bag = '';
   clearBarricades(); clearEnemies();
-  showDialog(building.name, `Salamat, iho! Heto ang barya mo.${state.mistakes ? ' (Medyo nagkamali ka, kaya bawas.)' : ' Ang galing mo!'} +₱${reward}`, 'Salamat po!');
+  const reachedGoal = state.score >= GOAL;
+  if (reachedGoal) state.won = true;      // freezes the clock right away
+  showDialog(building.name, `Salamat, iho! Heto ang barya mo.${state.mistakes ? ' (Medyo nagkamali ka, kaya bawas.)' : ' Ang galing mo!'} +₱${reward}`, 'Salamat po!',
+    reachedGoal ? () => endGame(true) : undefined);   // show the win screen after the dialog closes
   newGiver();
-  if (state.score >= GOAL && !state.won) { state.won = true; setTimeout(() => toast('🎉 Naabot mo ang ₱300! Tuloy lang sa pag-ipon!', 4000), 400); }
   updateHud();
 }
 

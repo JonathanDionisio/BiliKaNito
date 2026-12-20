@@ -8,7 +8,7 @@
 </head>
 <body>
   <!-- HUD: score and status text, updated by js/ui.js -->
-  <div id="hud"><div id="sc">₱0</div><small>Layunin: ₱300</small><div id="stat"></div><div id="bag"></div></div>
+  <div id="hud"><div id="sc">₱0</div><div id="timer">⏱ 5:00</div><small>Layunin: ₱300</small><div id="stat"></div><div id="bag"></div></div>
   <div id="toast" hidden></div>
 
   <!-- Dialog box used for every conversation -->
@@ -20,13 +20,16 @@
     <button id="pay">Bayaran</button> <button id="out" class="alt">Umalis</button>
   </div>
 
+  <!-- End screen: shown by ui.js when you win or time runs out -->
+  <div id="end" hidden><div class="card"><h1 id="endTitle"></h1><div id="stars"></div><p id="endText"></p><button id="again">Maglaro ulit</button></div></div>
+
   <button id="act" hidden></button>
   <div id="stick"><i id="knob"></i></div>
 
   <div id="start"><div class="card"><h1>Pabili Po!</h1>
     <p>Ikaw ang batang laging inuutusan sa kapitbahayan. Walang listahan, walang paalala sa screen. Pakinggan nang mabuti ang bilin at ulit-ulitin sa isip!</p>
     <p><b>Kontrol:</b> WASD / arrow keys, <b>E</b> o Space para kausapin o pumasok. Sa phone: joystick at button.</p>
-    <p>Iwasan ang mga aso at bully. May mga saradong kalsada, kaya maghanap ng ibang daan. Abutin ang ₱300!</p>
+    <p>Iwasan ang mga aso at bully. May mga saradong kalsada, kaya maghanap ng ibang daan. Abutin ang ₱300 sa loob ng 5 minuto. Mas mabilis, mas maraming bituin!</p>
     <button id="go">Simulan</button></div></div>
 
   <!-- Three.js is loaded as a normal script and becomes the global THREE -->

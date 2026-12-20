@@ -5,6 +5,7 @@ import { player, movePlayer, updateEnemies } from './entities.js';
 import { findNearby } from './world.js';
 import { initInput, getMoveVector } from './input.js';
 import { newGiver, handleInteract, updateMark } from './tasks.js';
+import { updateTimer } from './timer.js';
 import { toast, updateHud } from './ui.js';
 import { $ } from './utils.js';
 
@@ -17,6 +18,7 @@ actionButton.onclick = () => handleInteract(nearby);
 $('go').onclick = () => {
   $('start').hidden = true;
   state.paused = false;
+  state.running = true;                  // the clock starts now
   newGiver();
   toast('Maghanap ng bahay na may “!” at kausapin ito.', 4000);
 };
@@ -36,6 +38,8 @@ function loop(now) {
   requestAnimationFrame(loop);                          // schedule the next frame first
   const dt = Math.min(0.05, (now - last) / 1000);       // seconds since last frame (capped)
   last = now; time += dt;
+
+  updateTimer(dt);                                      // the clock keeps running during dialogs
 
   if (!state.paused) {
     state.stun = Math.max(0, state.stun - dt);
