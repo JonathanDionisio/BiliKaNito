@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="utf-8">
+  <title>Pabili Po!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- HUD: score and status text, updated by js/ui.js -->
+  <div id="hud"><div id="sc">₱0</div><small>Layunin: ₱300</small><div id="stat"></div><div id="bag"></div></div>
+  <div id="toast" hidden></div>
+
+  <!-- Dialog box used for every conversation -->
+  <div id="dlg" class="card" hidden><b id="who"></b><p id="txt"></p><button id="ok">Sige po!</button></div>
+
+  <!-- Shop window -->
+  <div id="shop" class="card" hidden>
+    <h3 id="shn"></h3><div id="lst"></div><p id="shm"></p>
+    <button id="pay">Bayaran</button> <button id="out" class="alt">Umalis</button>
+  </div>
+
+  <button id="act" hidden></button>
+  <div id="stick"><i id="knob"></i></div>
+
+  <div id="start"><div class="card"><h1>Pabili Po!</h1>
+    <p>Ikaw ang batang laging inuutusan sa kapitbahayan. Walang listahan, walang paalala sa screen. Pakinggan nang mabuti ang bilin at ulit-ulitin sa isip!</p>
+    <p><b>Kontrol:</b> WASD / arrow keys, <b>E</b> o Space para kausapin o pumasok. Sa phone: joystick at button.</p>
+    <p>Iwasan ang mga aso at bully. May mga saradong kalsada, kaya maghanap ng ibang daan. Abutin ang ₱300!</p>
+    <button id="go">Simulan</button></div></div>
+
+  <!-- Three.js is loaded as a normal script and becomes the global THREE -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Our own code is ES modules; main.js imports all the others -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
