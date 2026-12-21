@@ -24,3 +24,13 @@ export const REPEAT_LINES = [
   ["Ay, nakalimutan mo na agad? Sige, uulitin ko: ", "Ha? Kakasabi ko lang a! Pakinggan mo ulit: "],
   ["Naku, ito na ang huling beses ha! ", "Ano ba naman iyan, huli ko na itong sasabihin: "],
 ];
+
+// ---------- coins lying on the street ----------
+export const COIN_TYPES = [            // weight = how often it appears compared to the others
+  { value: 1,  weight: 65, color: '#d9dde2' },               // piso coin (silver)
+  { value: 5,  weight: 28, color: '#f2c14e' },               // 5-peso coin (gold)
+  { value: 20, weight: 7,  color: '#e8822c', bill: true },   // 20-peso bill (rare)
+];
+export const COIN_MAX = 6;                // most coins lying around at once
+export const COIN_SPAWN_EVERY = [4, 6];   // seconds between new coins (random in this range)
+export const COIN_LIFETIME = 25;          // seconds before a coin disappears (blinks for the last 5)

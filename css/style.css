@@ -21,7 +21,8 @@ button.alt{background:var(--line);color:var(--ink)}
 .row span.q{display:inline-block;width:28px;text-align:center;font-weight:800}
 .row button{padding:2px 12px;font-size:20px}
 #shm{min-height:22px;font-weight:600;color:var(--acc)}
-#act{position:fixed;right:18px;bottom:calc(30px + env(safe-area-inset-bottom,0px));padding:18px 22px;font-size:16px;border-radius:50px;background:#2a9d8f;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#act{position:fixed;left:-99px;top:-99px;transform:translate(-50%,-100%);width:44px;height:44px;padding:0;border-radius:10px;font-size:22px;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-bottom-width:5px;box-shadow:0 3px 8px rgba(0,0,0,.35);animation:hop .8s ease-in-out infinite}
+@keyframes hop{50%{margin-top:-6px}}
 #stick{position:fixed;left:22px;bottom:calc(30px + env(safe-area-inset-bottom,0px));width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.6);touch-action:none}
 #knob{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.85)}
 #start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(20,30,40,.7);padding:16px}

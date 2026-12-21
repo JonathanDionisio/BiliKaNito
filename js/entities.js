@@ -1,8 +1,8 @@
 // entities.js: things that move: the player, dogs, and bullies.
 import { scene, makeSprite } from './engine.js';
 import { personTexture, dogTexture } from './sprites.js';
-import { collide } from './world.js';
-import { rand, pick } from './utils.js';
+import { collide, randomRoadPoint } from './world.js';
+import { rand } from './utils.js';
 import { PLAYER_SPEED } from './config.js';
 
 export const player = {
@@ -10,13 +10,6 @@ export const player = {
   sprite: makeSprite(personTexture('#e63946', '#1b1b1b', { cap: '#2a9d8f', pants: '#3a5a8c' }), 1.5, 2.25),
 };
 export const enemies = [];
-
-// A random point on a street (streets are at x or z = -10 and 10)
-function randomRoadPoint() {
-  return Math.random() < 0.5
-    ? [pick([-10, 10]) + rand(-2, 2), rand(-30, 30)]
-    : [rand(-30, 30), pick([-10, 10]) + rand(-2, 2)];
-}
 
 export function spawnEnemy(type) {
   let p;
