@@ -2,7 +2,7 @@
 import { scene, mat, addPlane, makeSprite } from './engine.js';
 import { signTexture, personTexture } from './sprites.js';
 import { STORES, HOUSE_NAMES, HOUSE_COLORS, BARRICADE_SPOTS } from './config.js';
-import { pick, clamp } from './utils.js';
+import { pick, rand, clamp } from './utils.js';
 
 export const colliders = [];  // invisible rectangles {x0,x1,z0,z1} that block walking
 export const buildings = [];  // data about each building: {name, store, x, doorZ}
@@ -115,4 +115,16 @@ export function findNearby(x, z, range = 3.3) {
     if (d < bestDist) { bestDist = d; best = b; }
   }
   return best;
+}
+
+// A random point on a street (streets are at x or z = -10 and 10)
+export function randomRoadPoint() {
+  return Math.random() < 0.5
+    ? [pick([-10, 10]) + rand(-2, 2), rand(-30, 30)]
+    : [rand(-30, 30), pick([-10, 10]) + rand(-2, 2)];
+}
+
+// Is (x, z) clear of every building and barricade, with a safety margin?
+export function isFree(x, z, margin = 0.8) {
+  return colliders.every(b => x < b.x0 - margin || x > b.x1 + margin || z < b.z0 - margin || z > b.z1 + margin);
 }

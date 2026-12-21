@@ -43,3 +43,19 @@ export function signTexture(text, color) {
     g.fillText(text, 192, 36);
   });
 }
+
+// A coin or a bill, depending on type.bill
+export function coinTexture(type) {
+  return makeTexture(64, 64, g => {
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (type.bill) {
+      g.fillStyle = type.color; g.fillRect(4, 14, 56, 36);
+      g.strokeStyle = '#fff'; g.lineWidth = 3; g.strokeRect(9, 19, 46, 26);
+      g.fillStyle = '#fff'; g.font = 'bold 20px sans-serif'; g.fillText('₱' + type.value, 32, 33);
+    } else {
+      g.fillStyle = type.color; g.beginPath(); g.arc(32, 32, 26, 0, 7); g.fill();
+      g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 4; g.stroke();
+      g.fillStyle = 'rgba(0,0,0,.6)'; g.font = 'bold 24px sans-serif'; g.fillText('₱' + type.value, 32, 34);
+    }
+  });
+}
