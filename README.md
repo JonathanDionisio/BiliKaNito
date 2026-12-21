@@ -22,9 +22,12 @@ Browsers block ES modules from `file://`, so serve the folder:
 | js/sprites.js | 2D art drawn with canvas code |
 | js/world.js | Buildings, barricades, collision |
 | js/entities.js | Player, dogs, bullies: movement and chasing |
+| js/children.js | Children you must fetch: they flee, follow, and escape |
+| js/coins.js | Random coins and bills on the street |
+| js/timer.js | Countdown clock and win/lose decision |
 | js/ui.js | Shows dialogs, shop, HUD, toasts |
 | js/tasks.js | Game rules: chores, repeat/cancel, buying, rewards |
 | js/input.js | Keyboard + joystick to a movement vector |
 | js/main.js | Wires everything and runs the game loop |
 
-Import order (no circles): utils, config, state > engine > sprites > world > entities > ui > tasks > main
+Import order (no circles): utils, config, state > engine > sprites > world > entities > ui > timer > tasks > main

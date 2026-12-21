@@ -1,4 +1,5 @@
 // main.js: the entry point. It connects the modules and runs the game loop.
+import { releaseChildren, updateChildren } from './children.js';
 import { updateCoins } from './coins.js';
 import { camera, renderer, scene } from './engine.js';
 import { movePlayer, player, updateEnemies } from './entities.js';
@@ -31,7 +32,8 @@ function onBite(type) {
   const loss = Math.min(state.score, type === 'dog' ? 3 : 5);
   state.score -= loss;
   updateHud();
-  toast(type === 'dog' ? `Kinagat ka ng aso! -₱${loss}` : `Kinuha ng bully ang barya mo! -₱${loss}`);
+  const lost = releaseChildren();                       // a bite makes the kids run away
+  toast((type === 'dog' ? `Kinagat ka ng aso! -₱${loss}` : `Kinuha ng bully ang barya mo! -₱${loss}`) + (lost ? ' Nakawala ang bata!' : ''));
 }
 
 // ---------- the game loop: runs about 60 times a second ----------
@@ -48,6 +50,7 @@ function loop(now) {
     movePlayer(dt, time, getMoveVector(), state.stun);
     updateEnemies(dt, time, state.stun > 0, onBite);
     updateCoins(dt, time);
+    updateChildren(dt, time);
     nearby = findNearby(player.x, player.z);
     actionButton.hidden = !nearby;
   } else actionButton.hidden = true;

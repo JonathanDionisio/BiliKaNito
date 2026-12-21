@@ -34,3 +34,6 @@ export const COIN_TYPES = [            // weight = how often it appears compared
 export const COIN_MAX = 6;                // most coins lying around at once
 export const COIN_SPAWN_EVERY = [4, 6];   // seconds between new coins (random in this range)
 export const COIN_LIFETIME = 25;          // seconds before a coin disappears (blinks for the last 5)
+
+// Names of the children you can be sent to fetch
+export const CHILD_NAMES = ["Junjun", "Bebang", "Tonton", "Ning-ning", "Botchok", "Bading"];

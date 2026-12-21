@@ -2,6 +2,7 @@
 import { TIME_LIMIT } from './config.js';
 
 export const state = {
+  following: [],   // names of children currently walking with you
   score: 0,        // pesos
   done: 0,         // chores finished (makes the game harder)
   task: null,      // current chore, or null when idle

@@ -1,8 +1,8 @@
 // ui.js: everything that touches the HTML panels (HUD, toast, dialog, shop).
 // It only displays things; the rules of the game live in tasks.js.
-import { $, formatTime } from './utils.js';
 import { GOAL } from './config.js';
 import { state } from './state.js';
+import { $, formatTime } from './utils.js';
 
 let toastTimer;
 export function toast(text, ms = 2600) {
@@ -15,7 +15,10 @@ export function toast(text, ms = 2600) {
 // Redraw the HUD from the current state
 export function updateHud() {
   $('sc').textContent = '₱' + state.score;
-  $('bag').textContent = state.bag ? 'Bitbit: ' + state.bag : '';
+  const parts = [];
+  if (state.bag) parts.push('Bitbit: ' + state.bag);
+  if (state.following.length) parts.push('Kasama: ' + state.following.join(', '));
+  $('bag').textContent = parts.join(' | ');
   $('stat').textContent = state.task ? '💭 Inuulit-ulit mo ang bilin sa isip…' : 'Hanapin ang may “!” sa itaas ng bahay';
 }
 
